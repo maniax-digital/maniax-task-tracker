@@ -95,6 +95,9 @@ td.num{text-align:center;font-weight:600}
 .modal{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px 16px}
 .modal h2{font-size:16px;color:var(--navy);margin-bottom:12px}
 .note{font-size:12px;color:var(--muted);margin-bottom:10px}
+.tnote{margin-top:8px;padding:8px 10px;border-radius:10px;background:#f4f6f8;font-size:12.5px;line-height:1.45;color:#3d4852;white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tnote b{color:var(--navy,#072E43)}
+.task.blocked .tnote{background:#fde1df;color:#8a1c14}
 
 .logItem{padding:10px 0;border-bottom:1px solid var(--line)}
 .logItem .t{font-size:11px;color:var(--muted)}
@@ -134,14 +137,14 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 10px 30p
     <section id="view-log" class="hidden"></section>
     <section id="view-users" class="hidden"></section>
   </main>
-  <footer>Maniax Task Tracker v1.1 . View Emirates Sports Club LLC</footer>
+  <footer>Maniax Task Tracker v1.2 . View Emirates Sports Club LLC</footer>
 </div>
 
 <div id="modal" class="modalWrap hidden" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBody"></div></div>
 
 <script>
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbwxbUlMwfGGjim2fPEycNmK1EVGBAc2hv0D_cTOpHKF-aZseAifUP1I8iwKG4a5f3tzLg/exec';
-var VERSION = '1.1';
+var VERSION = '1.2';
 var PIN_LEN_MAX = 6;
 
 var S = { pin: '', user: null, lists: null, tasks: [], view: 'tasks', filters: { q: '', status: 'Open', owner: '', park: '', priority: '' }, users: [] };
@@ -313,7 +316,7 @@ function drawList() {
       '<span class="tag">' + esc(t.owner) + '</span>' +
       (t.park ? '<span class="tag">' + esc(t.park) + '</span>' : '') +
       (t.due ? '<span class="tag">Due ' + esc(fmtDate(t.due)) + '</span>' : '') + '</div>' +
-      (t.status === 'Blocked' && t.notes ? '<div class="note" style="margin:8px 0 0">' + esc(t.notes) + '</div>' : '') +
+      (String(t.notes || '').trim() ? '<div class="tnote"><b>' + (t.status === 'Blocked' ? 'Blocked' : 'Notes') + '</b> ' + esc(String(t.notes).trim()) + '</div>' : '') +
     '</div>';
   }).join('') : '<div class="loading">No tasks match these filters</div>';
 }
