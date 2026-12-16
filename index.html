@@ -305,7 +305,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 10px 30p
 <section id="view-log" class="hidden"></section>
 <section id="view-users" class="hidden"></section>
 </main>
-<footer>Maniax Task Tracker v1.4 . View Emirates Sports Club LLC</footer>
+<footer>Maniax Task Tracker v1.5 . View Emirates Sports Club LLC</footer>
 </div>
 
 <div id="modal" class="modalWrap hidden" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBody"></div></div>
@@ -314,7 +314,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 10px 30p
 
 <script>
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbwxbUlMwfGGjim2fPEycNmK1EVGBAc2hv0D_cTOpHKF-aZseAifUP1I8iwKG4a5f3tzLg/exec';
-var VERSION = '1.4';
+var VERSION = '1.5';
 var PIN_LEN_MAX = 6;
 var MAX_FILE = 10 * 1024 * 1024;
 
@@ -475,8 +475,9 @@ function logout() {
 var VIEWS = ['grid', 'board', 'cal', 'charts', 'add', 'log', 'users'];
 function buildNav() {
   var lvl = S.user.level;
-  var h = navBtn('grid', 'Grid', IC.grid) + navBtn('board', 'Board', IC.board) + navBtn('cal', 'Calendar', IC.cal) + navBtn('charts', 'Charts', IC.chart);
-  if (lvl >= 2) h += '<span class="sep"></span>' + navBtn('add', 'Add task', IC.plus) + navBtn('log', 'Activity log', IC.log);
+  var h = (lvl >= 2 ? navBtn('add', 'Add task', IC.plus) + '<span class="sep"></span>' : '') +
+    navBtn('grid', 'Grid', IC.grid) + navBtn('board', 'Board', IC.board) + navBtn('cal', 'Calendar', IC.cal) + navBtn('charts', 'Charts', IC.chart);
+  if (lvl >= 2) h += '<span class="sep"></span>' + navBtn('log', 'Activity log', IC.log);
   if (lvl >= 4) h += navBtn('users', 'Users and PINs', IC.users);
   document.getElementById('nav').innerHTML = h;
   var v = 'grid';
